@@ -9,3 +9,9 @@ pluginManagement {
 
 include("common", "fabric", "forge")
 rootProject.name = "ReTerraForged"
+
+sourceControl {
+    gitRepository('https://github.com/Glitchfiend/TerraBlender.git') {
+        producesModule('com.github.glitchfiend:terrablender')
+    }
+}
