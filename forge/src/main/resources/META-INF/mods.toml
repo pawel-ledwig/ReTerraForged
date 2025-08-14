@@ -26,3 +26,9 @@ description="A continuation of https://github.com/TerraForged/TerraForged"
 	versionRange = "[1.20.2,)"
 	ordering = "NONE"
 	side = "BOTH"
+
+# Dodaj sekcję Mixinów
+[[mixins]]
+    config = "reterraforged-common.mixins.json"
+[[mixins]]
+    config = "reterraforged-forge.mixins.json"

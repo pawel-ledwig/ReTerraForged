@@ -47,20 +47,6 @@ public final class RegistryUtilImpl {
 		});
 	}
 
-	@SuppressWarnings({ "rawtypes", "unchecked" })
-	public static <T> Registry<T> createRegistry(ResourceKey<? extends Registry<T>> key) {
-		if(!key.equals(RTFRegistries.BIOME_MODIFIER_TYPE)) {
-			DeferredRegister<T> register = DeferredRegister.create((ResourceKey) key, RTFCommon.MOD_ID);
-			register.makeRegistry(() -> {
-				return new RegistryBuilder().hasTags();
-			});
-			REGISTERS.put(key, new DeferredRegistry.Writable<>(register));
-		}
-		return DeferredRegistry.memoize(key, () -> {
-			return GameData.getWrapper(key, Lifecycle.stable());
-		});
-	}
-
 	public static <T> void createDataRegistry(ResourceKey<? extends Registry<T>> key, Codec<T> codec) {
 		DATA_REGISTRIES.add(new DataRegistry<>(key, codec));
 	}

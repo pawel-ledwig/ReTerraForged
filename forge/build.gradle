@@ -8,8 +8,6 @@ architectury {
 }
 
 loom {
-    accessWidenerPath = project(":common").loom.accessWidenerPath
-    
     runs {
         client {
             ideConfigGenerated(true)
@@ -22,10 +20,9 @@ loom {
         }
     
         convertAccessWideners = true
-        extraAccessWideners.add loom.accessWidenerPath.get().asFile.name
 
-        mixinConfig "reterraforged-common.mixins.json"
-        mixinConfig "reterraforged-forge.mixins.json"
+        mixinConfig "mixins/reterraforged-common.mixins.json"
+        mixinConfig "mixins/reterraforged-forge.mixins.json"
     }
 }
 

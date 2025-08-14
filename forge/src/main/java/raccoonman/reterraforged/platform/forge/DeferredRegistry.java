@@ -13,18 +13,15 @@ import com.google.common.base.Suppliers;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Lifecycle;
 
-import net.minecraft.core.Holder;
+import net.minecraft.core.*;
 import net.minecraft.core.Holder.Reference;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup.RegistryLookup;
-import net.minecraft.core.HolderOwner;
 import net.minecraft.core.HolderSet.Named;
-import net.minecraft.core.Registry;
-import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
+import net.minecraftforge.common.util.Lazy;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.GameData;
@@ -86,13 +83,18 @@ class DeferredRegistry<T> implements Registry<T> {
 	}
 
 	@Override
-	public Lifecycle lifecycle(T var1) {
-		return this.registry.get().lifecycle(var1);
+	public Optional<RegistrationInfo> registrationInfo(ResourceKey<T> arg) {
+		return Optional.empty();
 	}
 
 	@Override
 	public Lifecycle registryLifecycle() {
 		return this.registry.get().registryLifecycle();
+	}
+
+	@Override
+	public Optional<Reference<T>> getAny() {
+		return Optional.empty();
 	}
 
 	@Override
@@ -138,6 +140,11 @@ class DeferredRegistry<T> implements Registry<T> {
 	@Override
 	public Optional<Reference<T>> getHolder(int var1) {
 		return this.registry.get().getHolder(var1);
+	}
+
+	@Override
+	public Optional<Reference<T>> getHolder(ResourceLocation arg) {
+		return Optional.empty();
 	}
 
 	@Override
@@ -201,10 +208,15 @@ class DeferredRegistry<T> implements Registry<T> {
 	
 	public static class Writable<T> extends DeferredRegistry<T> implements WritableRegistry<T> {
 		private final DeferredRegister<T> register;
-		
+
 		public Writable(DeferredRegister<T> register) {
-			super(register.getRegistryKey(), () -> GameData.getWrapper(register.getRegistryKey(), Lifecycle.stable()));
-			
+			super(register.getRegistryKey(), Lazy.of(() -> {
+				// Uzyskaj RegistryAccess z globalnego kontekstu
+				RegistryAccess registryAccess = RegistryAccess.EMPTY;
+				WritableRegistry<T> registry = (WritableRegistry<T>) registryAccess.registryOrThrow(register.getRegistryKey());
+				return GameData.getWrapper(register.getRegistryKey(), registry);
+			}));
+
 			this.register = register;
 		}
 		
@@ -212,17 +224,10 @@ class DeferredRegistry<T> implements Registry<T> {
 			this.register.register(bus);
 		}
 
+
 		@Override
-		public Reference<T> register(ResourceKey<T> key, T value, Lifecycle lifecycle) {
-			Holder.Reference<T> holder = Holder.Reference.createStandAlone(new HolderOwner<>() {
-			    
-				@Override
-				public boolean canSerializeIn(HolderOwner<T> arg) {
-			        return false;
-			    }
-			}, key);
-			this.register.register(key.location().getPath(), () -> value);
-			return holder;
+		public Reference<T> register(ResourceKey<T> arg, T object, RegistrationInfo arg2) {
+			return null;
 		}
 
 		@Override
