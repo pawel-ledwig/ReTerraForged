@@ -8,7 +8,7 @@ loom {
 
 dependencies {
     modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
-    compileOnly 'com.github.glitchfiend:terrablender:${rootProject.terrablender_version}'
+    compileOnly "com.github.glitchfiend:terrablender:${rootProject.terrablender_version}"
 	compileOnly "com.electronwill.night-config:toml:3.8.3"
 	//compileOnly "lithostitched-forge:1.0.0"
 }
