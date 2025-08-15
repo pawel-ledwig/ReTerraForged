@@ -21,8 +21,8 @@ loom {
     
         convertAccessWideners = true
 
-        mixinConfig "mixins/reterraforged-common.mixins.json"
-        mixinConfig "mixins/reterraforged-forge.mixins.json"
+        mixinConfig "reterraforged-common.mixins.json"
+        mixinConfig "reterraforged-forge.mixins.json"
     }
 }
 
