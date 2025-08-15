@@ -1,26 +1,8 @@
 plugins {
-    id "architectury-plugin" version "3.4-SNAPSHOT"
-    id "dev.architectury.loom" version "1.7.+" apply false
-}
-
-architectury {
-    minecraft = rootProject.minecraft_version
+    id "architectury-plugin" version "3.4.+"
 }
 
 subprojects {
-    apply plugin: "dev.architectury.loom"
-
-    loom {
-        silentMojangMappingsLicense()
-    }
-
-    dependencies {
-        minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
-        mappings loom.officialMojangMappings()
-    }
-}
-
-allprojects {
     apply plugin: "java"
     apply plugin: "architectury-plugin"
     apply plugin: "maven-publish"
@@ -30,8 +12,10 @@ allprojects {
     group = rootProject.maven_group
 
     repositories {
-        maven { url "https://maven.shedaniel.me" }
-        maven { url 'https://jitpack.io' }
+        maven { url = "https://maven.shedaniel.me" }
+        maven { url = "https://jitpack.io" }
+        maven { url = "https://maven.minecraftforge.net/" }
+        mavenCentral()
     }
 
     tasks.withType(JavaCompile) {

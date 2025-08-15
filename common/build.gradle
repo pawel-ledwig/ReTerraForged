@@ -1,22 +1,32 @@
+plugins {
+    id "java-library"
+    id "architectury-plugin" version "3.4.+"
+    id "dev.architectury.loom" version "1.7.+"
+}
+
+group = rootProject.maven_group
+version = rootProject.mod_version
+
+repositories {
+    mavenCentral()
+    maven { url = "https://jitpack.io" }
+    maven { url = "https://maven.minecraftforge.net/" }
+}
+
 architectury {
     common("forge")
 }
 
 loom {
-    accessWidenerPath = file("src/main/resources/reterraforged.accesswidener")
+    layered {
+        officialMojangMappings()
+        silentMojangMappingsLicense()
+    }
 }
 
 dependencies {
-    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
-//    compileOnly "com.github.pawel-ledwig:TerraBlender:${rootProject.terrablender_version}"
-	compileOnly "com.electronwill.night-config:toml:3.8.3"
-	//compileOnly "lithostitched-forge:1.0.0"
-}
-
-repositories {
-
-}
-
-remapJar {
-    archiveClassifier.set("${rootProject.minecraft_version}")
+    implementation "com.github.pawel-ledwig:TerraBlender:${rootProject.terrablender_version}"
+    compileOnly "com.electronwill.night-config:toml:3.8.3"
+    // Dodajemy zależność minecraft, aby umożliwić transformacje Forge
+    minecraft "net.minecraftforge:forge:${rootProject.minecraft_version}-${rootProject.forge_version}"
 }

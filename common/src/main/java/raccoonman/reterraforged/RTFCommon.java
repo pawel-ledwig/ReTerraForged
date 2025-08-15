@@ -1,5 +1,6 @@
 package raccoonman.reterraforged;
 
+import net.minecraftforge.eventbus.api.IEventBus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -30,8 +31,8 @@ public class RTFCommon {
 	public static final String LEGACY_MOD_ID = "terraforged";
 	public static final Logger LOGGER = LogManager.getLogger("ReTerraForged");
 
-	public static void bootstrap() {
-		RTFBuiltInRegistries.bootstrap();
+	public static void bootstrap(IEventBus bus) {
+		RTFBuiltInRegistries.bootstrap(bus);
 		TemplatePlacements.bootstrap();
 		TemplateDecorators.bootstrap();
 		RTFChanceModifiers.bootstrap();

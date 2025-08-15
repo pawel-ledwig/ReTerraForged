@@ -19,7 +19,8 @@ import raccoonman.reterraforged.platform.forge.RegistryUtilImpl;
 public class RTFForge {
 
     public RTFForge() {
-    	RTFCommon.bootstrap();
+		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+		RTFCommon.bootstrap(bus);
 
     	IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 
