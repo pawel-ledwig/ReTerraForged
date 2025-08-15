@@ -5,7 +5,7 @@ license="MIT"
 [[mods]]
 modId="reterraforged"
 displayName="ReTerraForged"
-version="0.0.5"
+version="0.0.5a"
 authors="dags,Won-Ton,raccoonman"
 credits="dags,Won-Ton,raccoonman"
 logoFile="logo.png"

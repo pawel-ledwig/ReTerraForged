@@ -39,6 +39,10 @@ public final class RegistryUtilImpl {
 			}
 		});
 	}
+
+	public static <T> Registry<T> createRegistry(ResourceKey<? extends Registry<T>> key) {
+		return new DeferredRegistry.Writable<>(DeferredRegister.create(key, RTFCommon.MOD_ID));
+	}
 	
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public static <T> WritableRegistry<T> getWritable(Registry<T> registry) {

@@ -18,7 +18,8 @@ loom {
         dataGen {
             mod "reterraforged"
         }
-    
+
+        accessWidenerPath = file("src/main/resources/reterraforged.accesswidener")
         convertAccessWideners = true
 
         mixinConfig "reterraforged-common.mixins.json"
@@ -46,7 +47,8 @@ dependencies {
 //  modImplementation("com.github.glitchfiend:TerraBlender-forge:${rootProject.minecraft_version}-${rootProject.terrablender_version}")
     
     common(project(path: ":common", configuration: "namedElements")) { transitive false }
-//    shadowCommon(project(path: ":common", configuration: "transformProductionForge")) { transitive false }
+    shadowCommon(project(path: ":common", configuration: "transformProductionForge")) { transitive false }
+    implementation(project(path: ":common"))
 }
 
 sourceSets {
