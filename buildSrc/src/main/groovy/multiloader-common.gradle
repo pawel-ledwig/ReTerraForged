@@ -112,6 +112,7 @@ processResources {
     filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {
         expand expandProps
     }
+
     inputs.properties(expandProps)
 }
 
@@ -135,18 +136,17 @@ dependencies {
         officialMojangMappings()
         parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
     }
-//    implementation "dev.architectury:architectury:${architectury_version}"
     compileOnly "dev.architectury:architectury-injectables:1.0.10"
 }
 
 loom {
     def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
-//    if (aw.exists()) {
-        accessWidenerPath.set(aw)
-//    }
+    accessWidenerPath.set(aw)
+
     mixin {
         defaultRefmapName.set("${mod_id}.refmap.json")
     }
+
     runs {
         client {
             client()
