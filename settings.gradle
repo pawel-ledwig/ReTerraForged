@@ -11,7 +11,7 @@ pluginManagement {
             }
             filter {
                 includeGroup('net.fabricmc')
-                includeGroup('fabric-loom')
+//                includeGroup('fabric-loom')
             }
         }
         exclusiveContent {
@@ -36,6 +36,18 @@ pluginManagement {
                 includeGroupAndSubgroups('net.minecraftforge')
             }
         }
+        maven {
+            name = 'Architectury'
+            url = uri('https://maven.architectury.dev/')
+        }
+        maven {
+            name = 'JitPack'
+            url = 'https://jitpack.io'
+        }
+        maven {
+            name = "NeoForge"
+            url = 'https://maven.neoforged.net/releases'
+        }
     }
 }
 
@@ -47,4 +59,4 @@ plugins {
 rootProject.name = 'ReTerraforgedNF'
 include('common')
 include('fabric')
-include('neoforge')
+// include('neoforge')
