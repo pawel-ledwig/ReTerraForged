@@ -24,7 +24,6 @@ dependencies {
 tasks.named('compileJava', JavaCompile) {
     dependsOn(configurations.commonJava)
     source(configurations.commonJava)
-    options.compilerArgs << "-Xlint:-deprecation" << "-Xlint:-removal"
 }
 
 processResources {

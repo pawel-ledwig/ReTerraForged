@@ -136,13 +136,14 @@ dependencies {
         parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
     }
 //    implementation "dev.architectury:architectury:${architectury_version}"
+    compileOnly "dev.architectury:architectury-injectables:1.0.10"
 }
 
 loom {
-    def aw = file("src/main/resources/${mod_id}.accesswidener")
-    if (aw.exists()) {
+    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
+//    if (aw.exists()) {
         accessWidenerPath.set(aw)
-    }
+//    }
     mixin {
         defaultRefmapName.set("${mod_id}.refmap.json")
     }
@@ -160,4 +161,8 @@ loom {
             runDir('runs/server')
         }
     }
+}
+
+tasks.named('compileJava', JavaCompile) {
+    options.compilerArgs << "-Xlint:-deprecation" << "-Xlint:-removal"
 }
