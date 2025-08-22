@@ -59,7 +59,7 @@ public record Preset(WorldSettings world, SurfaceSettings surface, CaveSettings 
 			PresetConfiguredFeatures.bootstrap(preset, ctx);
 		});
 		this.addPatch(builder, Registries.CONFIGURED_CARVER, (preset, ctx) -> {
-			PresetConfiguredCarvers.bootstrap(preset, ctx);	
+			PresetConfiguredCarvers.bootstrap(preset, ctx);
 		});
 		this.addPatch(builder, Registries.PLACED_FEATURE, PresetPlacedFeatures::bootstrap);
 		this.addPatch(builder, Registries.BIOME, PresetBiomeData::bootstrap);
@@ -69,13 +69,43 @@ public record Preset(WorldSettings world, SurfaceSettings surface, CaveSettings 
 			TBNoiseRouterData.bootstrap(ctx);
 		});
 		this.addPatch(builder, Registries.NOISE_SETTINGS, PresetNoiseGeneratorSettings::bootstrap);
-
+		
 		Cloner.Factory factory = new Cloner.Factory();
-		RegistryDataLoader.WORLDGEN_REGISTRIES.forEach(registryData -> registryData.runWithArguments(factory::addCodec));
+		// Filter out problematic NeoForge registries that cause cloner NPE
+		RegistryDataLoader.WORLDGEN_REGISTRIES.stream()
+			.filter(registryData -> {
+				String registryName = registryData.key().location().toString();
+				// Skip NeoForge structure/biome modifier registries on NeoForge platform
+				if (registryName.equals("neoforge:structure_modifier_serializers") || registryName.equals("neoforge:structure_modifier")
+					|| registryName.equals("neoforge:biome_modifier_serializers") || registryName.equals("neoforge:biome_modifier")) {
+					try {
+						Class.forName("net.neoforged.neoforge.common.world.BiomeModifier");
+						return false; // NeoForge detected - skip these registries
+					} catch (ClassNotFoundException e) {
+						return true; // Fabric - include
+					}
+				}
+				return true;
+			})
+			.forEach(registryData -> registryData.runWithArguments(factory::addCodec));
 		factory.addCodec(RTFRegistries.NOISE, Noise.DIRECT_CODEC);
 		factory.addCodec(RTFRegistries.BIOME_MODIFIER, BiomeModifier.CODEC);
 		factory.addCodec(RTFRegistries.STRUCTURE_RULE, StructureRule.DIRECT_CODEC);
 		factory.addCodec(RTFRegistries.PRESET, Preset.DIRECT_CODEC);
+		// Add no-op codecs for NeoForge runtime registries to satisfy cloner lookups
+		try {
+			net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<java.lang.Object>> structureModifierKey =
+				net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("neoforge", "structure_modifier"));
+			com.mojang.serialization.Codec<java.lang.Object> noOpCodec = com.mojang.serialization.Codec.unit(() -> null);
+			factory.addCodec(structureModifierKey, noOpCodec);
+		} catch (Throwable ignored) {}
+		try {
+			net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<java.lang.Object>> biomeModifierKey =
+				net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("neoforge", "biome_modifier"));
+			com.mojang.serialization.Codec<java.lang.Object> noOpCodec = com.mojang.serialization.Codec.unit(() -> null);
+			factory.addCodec(biomeModifierKey, noOpCodec);
+		} catch (Throwable ignored) {}
+		
 		return builder.buildPatch(RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY), registries, factory).patches();
 	}
 	

@@ -13,7 +13,10 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import raccoonman.reterraforged.RTFCommon;
 import raccoonman.reterraforged.client.data.RTFLanguageProvider;
 import raccoonman.reterraforged.client.data.RTFTranslationKeys;
+import raccoonman.reterraforged.platform.RegistryUtil;
 import raccoonman.reterraforged.platform.neoforge.RegistryUtilImpl;
+import raccoonman.reterraforged.registries.RTFRegistries;
+import raccoonman.reterraforged.world.worldgen.biome.modifier.BiomeModifier;
 
 @Mod("reterraforged")
 public class RTFNeoForge {
@@ -26,6 +29,9 @@ public class RTFNeoForge {
     	}
     	modEventBus.addListener(RTFNeoForge::gatherData);
     	RegistryUtilImpl.register(modEventBus);
+    	
+    	// Register biome modifier data registry to match Fabric implementation
+    	RegistryUtil.createDataRegistry(RTFRegistries.BIOME_MODIFIER, BiomeModifier.CODEC, false);
     }
     
     private static void gatherData(GatherDataEvent event) {

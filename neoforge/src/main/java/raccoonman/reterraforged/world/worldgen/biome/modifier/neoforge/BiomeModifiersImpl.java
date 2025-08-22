@@ -23,6 +23,13 @@ public class BiomeModifiersImpl {
 	public static void bootstrap() {
 		register("add", AddModifier.CODEC);
 		register("replace", ReplaceModifier.CODEC);
+		
+		// Register dummy codecs for neoforge's built-in biome modifiers to prevent cloner NPE
+		register("neoforge_none", Dummy.makeCodec());
+		register("neoforge_add_features", Dummy.makeCodec());
+		register("neoforge_remove_features", Dummy.makeCodec());
+		register("neoforge_add_spawns", Dummy.makeCodec());
+		register("neoforge_remove_spawns", Dummy.makeCodec());
 	}
 
 	public static BiomeModifier add(Order order, GenerationStep.Decoration step, Optional<Pair<Filter.Behavior, HolderSet<Biome>>> biomes, HolderSet<PlacedFeature> features) {
@@ -35,5 +42,17 @@ public class BiomeModifiersImpl {
 	
 	public static void register(String name, MapCodec<? extends BiomeModifier> value) {
 		RegistryUtil.register(RTFBuiltInRegistries.BIOME_MODIFIER_TYPE, name, value);
+	}
+
+	private record Dummy() implements BiomeModifier {
+		
+		@Override
+		public MapCodec<Dummy> codec() {
+			return makeCodec();
+		}
+		
+		public static MapCodec<Dummy> makeCodec() {
+			return MapCodec.unit(Dummy::new);
+		}
 	}
 }
